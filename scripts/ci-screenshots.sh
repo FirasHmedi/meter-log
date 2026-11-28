@@ -46,6 +46,18 @@ launch() {
   adb shell am force-stop "$PKG"
   adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
   sleep 8
+  # A slow emulator can show an "isn't responding" dialog (usually the launcher's) over the app:
+  # close it (the launcher restarts by itself) and bring the app back to the front.
+  local _i xy
+  for _i in 1 2 3; do
+    xy=$($UI find "android:id/aerr_close") || break
+    echo "Closing a system 'not responding' dialog"
+    # shellcheck disable=SC2086
+    adb shell input tap $xy
+    sleep 3
+    adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
+    sleep 5
+  done
 }
 
 check_crash() {
