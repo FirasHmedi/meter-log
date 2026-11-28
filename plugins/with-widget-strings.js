@@ -1,5 +1,6 @@
 // Translates the widget's name and description in the Android widget picker (English by default, French).
 // react-native-android-widget writes the label as given, so app.json points the label and description to the resources written here.
+// It also copies the English widget preview (previewImage) to drawable/; the French one goes to drawable-fr/ here.
 const fs = require('fs');
 const path = require('path');
 const { withDangerousMod } = require('expo/config-plugins');
@@ -25,6 +26,12 @@ module.exports = function withWidgetStrings(config) {
         if (s.description) items.push(`  <string name="widget_logreading_desc">${escape(s.description)}</string>`);
         fs.writeFileSync(path.join(res, dir, 'widget_strings.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n${items.join('\n')}\n</resources>\n`);
       }
+      const previewFr = path.join(res, 'drawable-fr');
+      fs.mkdirSync(previewFr, { recursive: true });
+      fs.copyFileSync(
+        path.join(cfg.modRequest.projectRoot, 'assets/widget-preview-fr.png'),
+        path.join(previewFr, 'logreading_preview.png'),
+      );
       return cfg;
     },
   ]);

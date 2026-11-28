@@ -15,7 +15,7 @@
       "package": "com.pomwik.meterlog",
       "versionCode": 2,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F6F5F1",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -69,6 +69,7 @@
               "name": "LogReading",
               "label": "@string/widget_logreading_label",
               "description": "@string/widget_logreading_desc",
+              "previewImage": "./assets/widget-preview.png",
               "minWidth": "250dp",
               "minHeight": "110dp",
               "targetCellWidth": 4,
