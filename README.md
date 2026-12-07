@@ -50,8 +50,7 @@ The APK in `android/app/build/outputs/apk/release/` is signed with the debug key
 fine for testing, not for the Play Store. The GitHub Actions workflow (`.github/workflows/android.yml`)
 runs the checks, builds the APK, takes emulator screenshots in English and French and attaches the APK to a release on `v*` tags.
 
-`npm run web` starts a web preview that uses sample data kept in memory (nothing is saved). Its older
-screenshots are in `docs/screenshots/web/`.
+`npm run web` starts a web preview that uses sample data kept in memory (nothing is saved).
 
 Stack: Expo SDK 58, React Native, TypeScript, Expo Router, expo-sqlite, expo-notifications,
 react-native-svg. Calculations live in `src/lib/` and are covered by Jest tests.
