@@ -52,8 +52,7 @@ L’APK de `android/app/build/outputs/apk/release/` est signé avec la clé de d
 pas pour le Play Store. Le workflow GitHub Actions (`.github/workflows/android.yml`) lance les vérifications,
 compile l’APK, prend des captures sur un émulateur en anglais et en français et joint l’APK à une release pour les tags `v*`.
 
-`npm run web` lance un aperçu web avec des données d’exemple gardées en mémoire (rien n’est enregistré). Ses anciennes
-captures sont dans `docs/screenshots/web/`.
+`npm run web` lance un aperçu web avec des données d’exemple gardées en mémoire (rien n’est enregistré).
 
 iOS n’est pas testé.
 
